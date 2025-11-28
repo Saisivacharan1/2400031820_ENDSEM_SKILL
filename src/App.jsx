@@ -1,8 +1,4 @@
 import React, { useState } from "react";
-
-// ------------------------
-// Custom Hook: useForm
-// ------------------------
 function useForm(initialValues = {}, onSubmit = () => {}) {
   const [values, setValues] = useState(initialValues);
 
@@ -12,23 +8,21 @@ function useForm(initialValues = {}, onSubmit = () => {}) {
 
     setValues((prev) => {
       const updated = { ...prev, [name]: newValue };
-      console.log("[useForm] Input changed:", name, "=", newValue); // console log
+      console.log("[useForm] Input changed:", name, "=", newValue); 
       return updated;
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("[useForm] Form submitted:", values); // console log
+    console.log("[useForm] Form submitted:", values); 
     onSubmit(values);
   };
 
   return { values, handleChange, handleSubmit, setValues };
 }
 
-// ------------------------
-// Login Form
-// ------------------------
+
 function LoginForm() {
   const onLogin = (values) => {
     console.log("[LoginForm] Login submitted:", values);
@@ -71,9 +65,6 @@ function LoginForm() {
   );
 }
 
-// ------------------------
-// Registration Form
-// ------------------------
 function RegistrationForm() {
   const onRegister = (values) => {
     console.log("[RegistrationForm] Register submitted:", values);
@@ -146,9 +137,6 @@ function RegistrationForm() {
   );
 }
 
-// ------------------------
-// App Component
-// ------------------------
 export default function App() {
   return (
     <div style={{ display: "flex", gap: "20px", padding: "20px" }}>
@@ -157,8 +145,6 @@ export default function App() {
     </div>
   );
 }
-
-// Simple styling
 const formStyle = {
   border: "1px solid #ccc",
   padding: "20px",
